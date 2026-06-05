@@ -19,6 +19,7 @@ test('.foo0.bar1', testPath, true);
 
 test('.1', testPath, true);
 test('.10', testPath, true);
+test('.0', testPath, true);
 
 test('foo', testPath, false);
 test('.foo..bar', testPath, false);
@@ -27,3 +28,8 @@ test('.foo[0]', testPath, false);
 
 test('.00', testPath, false);
 test('.01', testPath, false);
+
+test('null byte path segment', (t) => {
+  t.false(isSafePath('.\u0000'));
+  t.false(isSafePath('.foo.\u0000'));
+});
